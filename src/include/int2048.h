@@ -14,12 +14,26 @@
 #include <cstring>
 #include <iostream>
 #include <vector>
+#include <cmath>
+#include <algorithm>
+#include <utility>
+#include <string>
 
 // Do not use "using namespace std;"
 
 namespace sjtu {
 class int2048 {
-  // todo
+  std::vector<long long> digits;
+  int sign; // 1 for positive, -1 for negative, 0 for zero
+  static const long long BASE = 1000000000;
+  static const int BASE_DIGITS = 9;
+
+  void trim();
+  int compare_abs(const int2048 &) const;
+  static void fft(std::vector<std::complex<double>> &a, bool invert);
+  int2048 &mul_long(long long v);
+  friend std::pair<int2048, int2048> div_abs(int2048 a, const int2048 &b);
+
 public:
   // Constructors
   int2048();
@@ -82,6 +96,9 @@ public:
   friend bool operator<=(const int2048 &, const int2048 &);
   friend bool operator>=(const int2048 &, const int2048 &);
 };
+
+int2048 add(int2048, const int2048 &);
+int2048 minus(int2048, const int2048 &);
 } // namespace sjtu
 
 #endif
